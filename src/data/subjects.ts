@@ -1,0 +1,60 @@
+import type { Question, Subject } from './types'
+import { succesiuniQuestions } from './questions/succesiuni'
+import { procesualPenalQuestions } from './questions/procesualPenal'
+
+export const SUBJECTS: Subject[] = [
+  {
+    id: 'succesiuni',
+    name: 'Drept civil — Succesiunile',
+    short: 'Succesiuni',
+    description: 'Moștenirea legală și testamentară, opțiunea succesorală, pasivul, partajul.',
+    icon: 'testament',
+    tint: '#FFD6E5',
+    source: 'Chestionar Catedra Drept Privat · prof. univ. Igor Trofimov · 65 de teme',
+    modules: [
+      { id: 'gen', title: 'Noțiuni generale', topics: '1–10' },
+      { id: 'subj', title: 'Subiecții și condițiile de a moșteni', topics: '11–14' },
+      { id: 'test', title: 'Testamentul', topics: '15–26' },
+      { id: 'leg', title: 'Moștenirea legală', topics: '27–34' },
+      { id: 'opt', title: 'Opțiunea succesorală', topics: '35–39' },
+      { id: 'proc', title: 'Procedura succesorală', topics: '40–43, 48–49' },
+      { id: 'pasiv', title: 'Pasivul și răspunderea moștenitorului', topics: '44–47, 50–54' },
+      { id: 'partaj', title: 'Petiția de ereditate, partajul, extraneitatea', topics: '55–65' },
+    ],
+  },
+  {
+    id: 'procesual-penal',
+    name: 'Drept procesual penal — Urmărirea penală',
+    short: 'Procesual penal',
+    description: 'Sesizarea, începerea și desfășurarea urmăririi penale, judecătorul de instrucție.',
+    icon: 'courthouse',
+    tint: '#E9DDFF',
+    source: 'Chestionar examen DPP, Partea specială I · 60 de teme',
+    modules: [
+      { id: 'sesiz', title: 'Sesizarea organului de urmărire penală', topics: '1–6' },
+      { id: 'const', title: 'Organele de constatare', topics: '7–10' },
+      { id: 'incep', title: 'Începerea urmăririi penale', topics: '11–14' },
+      { id: 'cond', title: 'Noțiunea și condițiile generale ale UP', topics: '15–28' },
+      { id: 'acuz', title: 'Punerea sub învinuire și acuzarea', topics: '29–32' },
+      { id: 'solutii', title: 'Soluții, suspendare și reluare', topics: '33–38' },
+      { id: 'termin', title: 'Terminarea urmăririi penale', topics: '39–44' },
+      { id: 'ji', title: 'Judecătorul de instrucție', topics: '45–60' },
+    ],
+  },
+  { id: 'drept-penal', name: 'Drept penal', short: 'Penal', description: 'Infracțiunea, răspunderea penală, pedepsele.', icon: 'gavel', tint: '#FFE3D3', modules: [], comingSoon: true },
+  { id: 'procesual-civil', name: 'Drept procesual civil', short: 'Procesual civil', description: 'Acțiunea civilă, competența, procedura în fața instanței.', icon: 'scales', tint: '#D9F1EA', modules: [], comingSoon: true },
+  { id: 'constitutional', name: 'Drept constituțional', short: 'Constituțional', description: 'Constituția, drepturile fundamentale, autoritățile publice.', icon: 'constitution', tint: '#DDEBFF', modules: [], comingSoon: true },
+  { id: 'criminalistica', name: 'Criminalistică', short: 'Criminalistică', description: 'Tehnica, tactica și metodica criminalistică.', icon: 'fingerprint', tint: '#FFF0C9', modules: [], comingSoon: true },
+  { id: 'criminologie', name: 'Criminologie', short: 'Criminologie', description: 'Criminalitatea, cauzele ei și prevenirea.', icon: 'detective', tint: '#F3DDF0', modules: [], comingSoon: true },
+  { id: 'administrativ', name: 'Drept administrativ', short: 'Administrativ', description: 'Administrația publică și actul administrativ.', icon: 'stamp', tint: '#E4F3D6', modules: [], comingSoon: true },
+  { id: 'contraventional', name: 'Drept contravențional', short: 'Contravențional', description: 'Contravenția, sancțiunile și procesul contravențional.', icon: 'whistle', tint: '#FFE0E0', modules: [], comingSoon: true },
+  { id: 'activitate-politie', name: 'Activitatea poliției', short: 'Poliție', description: 'Statutul, atribuțiile și etica polițistului.', icon: 'shield', tint: '#DCE4FF', modules: [], comingSoon: true },
+]
+
+export const QUESTIONS: Question[] = [...succesiuniQuestions, ...procesualPenalQuestions]
+
+export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map(q => [q.id, q]))
+
+export const subjectById = (id: string) => SUBJECTS.find(s => s.id === id)
+export const questionsFor = (subjectId: string, moduleId?: string) =>
+  QUESTIONS.filter(q => q.subjectId === subjectId && (!moduleId || q.moduleId === moduleId))
