@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import Cat from './components/Cat'
+import FurLayer from './components/FurLayer'
 import { Glyph, type GlyphName } from './components/ui'
 import { subjectById } from './data/subjects'
 import { checkAchievements, type Achievement } from './lib/achievements'
@@ -101,6 +102,8 @@ export default function App() {
           <span key={i} style={{ left: `${l}%`, top: `${t}%`, width: s, height: s, animationDelay: `${i * 1.7}s` }} />
         ))}
       </div>
+
+      <FurLayer />
 
       <Header tab={tab} go={go} hidden={inQuiz} />
 

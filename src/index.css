@@ -52,6 +52,32 @@ body {
 .bg-dots span { position: absolute; border-radius: 999px; background: #fff; opacity: .55; animation: float 14s ease-in-out infinite; }
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-18px) } }
 
+/* floating white cat-fur tufts (FurLayer.tsx): behind all content, three independent loops per tuft */
+.fur { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; contain: strict; }
+.fur-p { position: absolute; opacity: 0; animation: fur-drift var(--t) linear var(--d) infinite; }
+.fur-s { display: block; width: 100%; height: 100%; animation: fur-sway var(--ts) ease-in-out infinite alternate; }
+.fur-s > svg { display: block; width: 100%; height: 100%; overflow: visible; animation: fur-spin var(--tr) ease-in-out infinite alternate; }
+.fur-p.near > .fur-s > svg { filter: blur(.8px); }   /* close to the viewer: bigger and softer */
+@keyframes fur-drift {           /* slow pass across the screen; fades at both ends so the loop restart is invisible */
+  0%   { transform: translate3d(0, 0, 0); opacity: 0 }
+  12%  { opacity: var(--o) }
+  86%  { opacity: var(--o) }
+  100% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0 }
+}
+@keyframes fur-sway {            /* gentle up/down bob with a little sideways give */
+  from { transform: translate3d(0, calc(var(--sw) * -1), 0) }
+  to   { transform: translate3d(var(--sx), var(--sw), 0) }
+}
+@keyframes fur-spin {            /* slow turn + breathing, like fluff caught in a breeze */
+  from { transform: rotate(var(--r0)) scale(1) }
+  to   { transform: rotate(var(--r1)) scale(1.07) }
+}
+@media (max-width: 640px) { .fur-p:nth-child(n+11) { display: none; } }   /* 9 tufts on phones */
+@media (prefers-reduced-motion: reduce) {
+  .fur-p { opacity: calc(var(--o) * .6); }           /* still, faint fluff instead of motion */
+  .fur-p:nth-child(n+8) { display: none; }
+}
+
 /* ── components */
 .card {
   background: rgba(255, 255, 255, .82);
