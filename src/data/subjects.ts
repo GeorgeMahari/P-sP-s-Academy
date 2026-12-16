@@ -60,12 +60,12 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   { id: 'procesual-civil', name: 'Drept procesual civil', short: 'Procesual civil', description: 'Acțiunea civilă, competența, procedura în fața instanței.', icon: 'scales', tint: '#D9F1EA', modules: [], comingSoon: true },
-  { id: 'constitutional', name: 'Drept constituțional', short: 'Constituțional', description: 'Constituția, drepturile fundamentale, autoritățile publice.', icon: 'constitution', tint: '#DDEBFF', modules: [], comingSoon: true },
+  { id: 'familiei', name: 'Dreptul familiei', short: 'Familie', description: 'Căsătoria, raporturile dintre soți, filiația, ocrotirea copilului.', icon: 'family', tint: '#FFE3EA', modules: [], comingSoon: true },
+  { id: 'mediului', name: 'Dreptul mediului', short: 'Mediu', description: 'Protecția mediului, folosirea resurselor naturale, răspunderea ecologică.', icon: 'leaf', tint: '#DDF3E2', modules: [], comingSoon: true },
+  { id: 'transportului', name: 'Dreptul transportului', short: 'Transport', description: 'Contractele de transport, siguranța traficului, răspunderea transportatorului.', icon: 'car', tint: '#FFF0D6', modules: [], comingSoon: true },
   { id: 'criminalistica', name: 'Criminalistică', short: 'Criminalistică', description: 'Tehnica, tactica și metodica criminalistică.', icon: 'fingerprint', tint: '#FFF0C9', modules: [], comingSoon: true },
-  { id: 'criminologie', name: 'Criminologie', short: 'Criminologie', description: 'Criminalitatea, cauzele ei și prevenirea.', icon: 'detective', tint: '#F3DDF0', modules: [], comingSoon: true },
   { id: 'administrativ', name: 'Drept administrativ', short: 'Administrativ', description: 'Administrația publică și actul administrativ.', icon: 'stamp', tint: '#E4F3D6', modules: [], comingSoon: true },
   { id: 'contraventional', name: 'Drept contravențional', short: 'Contravențional', description: 'Contravenția, sancțiunile și procesul contravențional.', icon: 'whistle', tint: '#FFE0E0', modules: [], comingSoon: true },
-  { id: 'activitate-politie', name: 'Activitatea poliției', short: 'Poliție', description: 'Statutul, atribuțiile și etica polițistului.', icon: 'shield', tint: '#DCE4FF', modules: [], comingSoon: true },
 ]
 
 /** Numărul temei din chestionar ("12. …" → 12), ca întrebările adăugate ulterior să apară lângă tema lor. */

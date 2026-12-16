@@ -48,14 +48,6 @@ const icons: Record<IconKey, React.JSX.Element> = {
       <circle cx="32" cy="12" r="4" fill="#9FDDC8" stroke="#4CB596" strokeWidth="2" />
     </g>
   ),
-  constitution: (
-    <g>
-      <path d="M12 14 q10 -4 20 2 q10 -6 20 -2 v36 q-10 -4 -20 2 q-10 -6 -20 -2z" fill="#9DC2F5" stroke="#5E93DE" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M32 16 v36" stroke="#5E93DE" strokeWidth="2" />
-      <path d="M42 22 l1.6 3.3 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#FFD36E" />
-      <Face x={22} y={30} s={0.7} />
-    </g>
-  ),
   fingerprint: (
     <g>
       <g fill="none" stroke="#E7B43E" strokeWidth="2" strokeLinecap="round">
@@ -64,14 +56,6 @@ const icons: Record<IconKey, React.JSX.Element> = {
       <circle cx="38" cy="30" r="14" fill="#FFF6DC" fillOpacity=".7" stroke="#D99A1F" strokeWidth="3" />
       <path d="M48 40 L56 50" stroke="#D99A1F" strokeWidth="5" strokeLinecap="round" />
       <Face x={38} y={29} s={0.75} />
-    </g>
-  ),
-  detective: (
-    <g>
-      <path d="M12 30 q20 -22 40 0 z" fill="#D59BCB" stroke="#B26FA6" strokeWidth="2" strokeLinejoin="round" />
-      <rect x="8" y="28" width="48" height="6" rx="3" fill="#B26FA6" />
-      <circle cx="32" cy="44" r="10" fill="#fff" stroke="#B26FA6" strokeWidth="2" />
-      <Face x={32} y={43} s={0.75} />
     </g>
   ),
   stamp: (
@@ -90,11 +74,29 @@ const icons: Record<IconKey, React.JSX.Element> = {
       <path d="M48 16 l4 -5 M52 22 l6 -2" stroke="#E5677F" strokeWidth="2.5" strokeLinecap="round" />
     </g>
   ),
-  shield: (
+  leaf: (
     <g>
-      <path d="M32 8 L52 16 V32 C52 44 42 52 32 56 C22 52 12 44 12 32 V16 Z" fill="#A7B6F3" stroke="#6F84DF" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M32 18 l3 6 6.6 1 -4.8 4.6 1.2 6.6 -6 -3.2 -6 3.2 1.2 -6.6 -4.8 -4.6 6.6 -1z" fill="#FFD36E" />
-      <Face x={32} y={43} s={0.65} />
+      <path d="M32 54 C14 48 10 30 18 12 C34 14 50 24 46 42 C44 50 38 54 32 54 Z" fill="#8FD6A0" stroke="#4CAF6A" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M32 54 Q28 36 20 18" stroke="#4CAF6A" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M48 12 q4 3 2 7 q-4 -1 -2 -7z" fill="#7EC3F0" />
+      <Face x={34} y={38} s={0.7} />
+    </g>
+  ),
+  car: (
+    <g>
+      <path d="M10 40 V32 q0 -3 3 -4 l7 -2 l6 -9 q2 -2 4 -2 h10 q3 0 4 2 l5 9 q5 1 5 6 v8 z" fill="#FFC872" stroke="#E39A2F" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M27 26 l4 -7 h8 l4 7 z" fill="#fff" stroke="#E39A2F" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="20" cy="42" r="6" fill="#5B4A55" stroke="#fff" strokeWidth="2" />
+      <circle cx="44" cy="42" r="6" fill="#5B4A55" stroke="#fff" strokeWidth="2" />
+      <Face x={32} y={33} s={0.6} />
+    </g>
+  ),
+  family: (
+    <g>
+      <path d="M10 30 L32 12 L54 30" fill="none" stroke="#E5677F" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15 28 V52 H49 V28" fill="#FFD3DB" stroke="#E5677F" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M32 46 c-5 -4 -9 -7 -9 -11 a4.5 4.5 0 0 1 9 -1 a4.5 4.5 0 0 1 9 1 c0 4 -4 7 -9 11z" fill="#EC78A5" />
+      <Face x={32} y={37} s={0.55} />
     </g>
   ),
 }

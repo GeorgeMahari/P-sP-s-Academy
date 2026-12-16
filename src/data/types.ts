@@ -3,12 +3,12 @@ export type IconKey =
   | 'courthouse'
   | 'gavel'
   | 'scales'
-  | 'constitution'
   | 'fingerprint'
-  | 'detective'
   | 'stamp'
   | 'whistle'
-  | 'shield'
+  | 'leaf'
+  | 'car'
+  | 'family'
 
 export interface Module {
   id: string
