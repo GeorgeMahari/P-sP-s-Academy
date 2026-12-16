@@ -81,7 +81,7 @@ export default function Quiz({ session, onChange, onExit, onFinish, onAnswer }: 
     <div className="screen-in max-w-6xl mx-auto px-4 sm:px-6 pt-4">
       {/* top bar */}
       <div className="flex items-center gap-3">
-        <button className="btn btn-soft !min-h-11 !px-3" onClick={onExit} aria-label="Ieși din quiz (progresul se păstrează)"><Glyph name="x" /></button>
+        <button className="btn btn-soft min-h-11! px-3!" onClick={onExit} aria-label="Ieși din quiz (progresul se păstrează)"><Glyph name="x" /></button>
         <div className="flex-1">
           <div className="flex justify-between text-sm font-bold">
             <span className="truncate pr-2">{session.label}</span>
@@ -109,7 +109,7 @@ export default function Quiz({ session, onChange, onExit, onFinish, onAnswer }: 
               </div>
               <p className="mt-2 text-xs font-bold text-ink-soft">Tema {q.topic}</p>
             </div>
-            <div className="lg:hidden w-[118px] -my-2 -mr-2 shrink-0">
+            <div className="lg:hidden w-29.5 -my-2 -mr-2 shrink-0">
               <Cat mood={mood} say={say} />
             </div>
           </div>
@@ -143,12 +143,12 @@ export default function Quiz({ session, onChange, onExit, onFinish, onAnswer }: 
           )}
 
           <div className="mt-6 flex items-center gap-2">
-            <button className="btn btn-soft !px-4" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Întrebarea anterioară"><Glyph name="prev" /></button>
+            <button className="btn btn-soft px-4!" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Întrebarea anterioară"><Glyph name="prev" /></button>
             <div className="flex-1" />
             {!item.submitted ? (
-              <button className="btn btn-primary min-w-[150px]" onClick={submit} disabled={item.selected === null}>Verifică</button>
+              <button className="btn btn-primary min-w-37.5" onClick={submit} disabled={item.selected === null}>Verifică</button>
             ) : (
-              <button className="btn btn-primary min-w-[150px]" onClick={next}>
+              <button className="btn btn-primary min-w-37.5" onClick={next}>
                 {isLast && allDone ? 'Vezi rezultatele' : isLast ? 'La neterminate' : 'Următoarea'} <Glyph name="next" />
               </button>
             )}
@@ -159,7 +159,7 @@ export default function Quiz({ session, onChange, onExit, onFinish, onAnswer }: 
             {items.map((it, i) => (
               <button key={it.qid} onClick={() => goTo(i)} aria-label={`Întrebarea ${i + 1}`} aria-current={i === index ? 'step' : undefined}
                 className={`w-8 h-8 rounded-full text-xs font-bold transition-transform hover:scale-110 ${i === index ? 'ring-2 ring-rose ring-offset-2' : ''} ${
-                  !it.submitted ? 'bg-blush text-rose' : isCorrect(it) ? 'bg-ok text-white' : 'bg-bad text-white'}`}>
+                  it.submitted! ? 'bg-blush text-rose' : isCorrect(it) ? 'bg-ok text-white' : 'bg-bad text-white'}`}>
                 {i + 1}
               </button>
             ))}

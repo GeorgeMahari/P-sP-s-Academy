@@ -8,6 +8,12 @@ npm run dev     # server local
 npm run build   # dist/index.html (un singur fișier, gata de publicat)
 ```
 
+## Publicare (GitHub Pages)
+Site public: https://georgemahari.github.io/P-sP-s-Academy/
+- Fiecare push în `main` publică automat site-ul (`.github/workflows/pages.yml`). Se lucrează pe `George`; merge în `main` = publicare.
+- O singură dată: Settings → Pages → Source: **GitHub Actions**.
+- Cheia Supabase pentru build: Settings → Secrets and variables → Actions → **Variables** → `SUPABASE_ANON_KEY`.
+
 ## Conturi și sincronizare (Supabase)
 Opțional: fără configurare, site-ul merge doar local, ca înainte.
 1. Creează un proiect gratuit pe [supabase.com](https://supabase.com).

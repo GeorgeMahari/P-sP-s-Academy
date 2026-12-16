@@ -23,7 +23,7 @@ export default function SubjectDetail({ subject, nav }: { subject: Subject; nav:
 
   return (
     <div className="screen-in max-w-6xl mx-auto px-4 sm:px-6 pt-6">
-      <button className="btn btn-ghost !min-h-10 !px-3 text-sm" onClick={() => nav.go('materii')}><Glyph name="back" size={18} />Materii</button>
+      <button className="btn btn-ghost min-h-10! px-3! text-sm" onClick={() => nav.go('materii')}><Glyph name="back" size={18} />Materii</button>
 
       <header className="card mt-4 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5">
         <SubjectIcon icon={subject.icon} tint={subject.tint} size={80} />
@@ -62,7 +62,7 @@ export default function SubjectDetail({ subject, nav }: { subject: Subject; nav:
                 <div className="text-xs text-ink-soft mt-0.5">Temele {mod.topics} · {mq.length} întrebări</div>
                 <div className="mt-2"><Bar pct={mm.pct} label={`Progres ${mod.title}`} /></div>
               </div>
-              <button className="btn btn-soft !min-h-11 !px-4" onClick={() => nav.start({ subjectId: subject.id, moduleId: mod.id, mode: 'module', label: `${subject.short} · ${mod.title}` })}
+              <button className="btn btn-soft min-h-11! px-4!" onClick={() => nav.start({ subjectId: subject.id, moduleId: mod.id, mode: 'module', label: `${subject.short} · ${mod.title}` })}
                 aria-label={`Începe modulul ${mod.title}`}>
                 {mm.pct === 100 ? <Glyph name="check" /> : <Glyph name="next" />}
               </button>

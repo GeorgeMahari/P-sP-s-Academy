@@ -23,7 +23,7 @@ export default function SubjectCard({ subject, nav }: { subject: Subject; nav: N
       </div>
       {soon ? (
         <div className="mt-auto flex items-center justify-between">
-          <span className="chip !bg-white/70 !text-ink-soft">În curând</span>
+          <span className="chip bg-white/70! text-ink-soft!">În curând</span>
           <span className="text-xs text-ink-soft">întrebările se adaugă</span>
         </div>
       ) : (

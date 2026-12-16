@@ -92,19 +92,19 @@ export default function App() {
       <Header tab={tab} go={go} hidden={inQuiz} />
 
       {showBgCat && (
-        <div className="fixed z-[1] bottom-[78px] md:bottom-4 -right-6 md:right-4 w-[150px] sm:w-[190px] md:w-[260px] opacity-95">
+        <div className="fixed z-1 bottom-19.5 md:bottom-4 -right-6 md:right-4 w-37.5 sm:w-47.5 md:w-65 opacity-95">
           <Cat playful hat={route === 'progres'} />
         </div>
       )}
 
-      <main className="relative z-[2] pb-28 md:pb-12">{screen}</main>
+      <main className="relative z-2 pb-28 md:pb-12">{screen}</main>
 
       {!inQuiz && <TabBar tab={tab} go={go} />}
 
       {toast.length > 0 && (
         <div className="toast fixed z-50 left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 w-[min(92vw,420px)]" role="status">
           {toast.map(a => (
-            <div key={a.id} className="card flex items-center gap-3 p-4 mb-2 !bg-white">
+            <div key={a.id} className="card flex items-center gap-3 p-4 mb-2 bg-white!">
               <span className="grid place-items-center w-11 h-11 rounded-2xl bg-blush text-rose"><Glyph name={a.emojiless} size={24} /></span>
               <div><div className="text-xs font-bold text-rose">Realizare deblocată!</div><div className="font-display font-semibold">{a.title}</div></div>
             </div>
@@ -126,13 +126,13 @@ function Header({ tab, go, hidden }: { tab: string; go: (h: string) => void; hid
   return (
     <header className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-4 flex items-center gap-6">
       <button onClick={() => go('acasa')} className="flex items-center gap-2 font-display text-xl font-semibold" aria-label="PâsPâs Academy — acasă">
-        <span className="w-10 h-10 rounded-2xl bg-white shadow-[var(--shadow-soft)] grid place-items-center text-rose"><Glyph name="paw" size={22} /></span>
+        <span className="w-10 h-10 rounded-2xl bg-white shadow-(--shadow-soft) grid place-items-center text-rose"><Glyph name="paw" size={22} /></span>
         <span>PâsPâs <span className="text-rose">Academy</span></span>
       </button>
-      <nav className="hidden md:flex gap-1 ml-auto bg-white/70 rounded-full p-1 shadow-[var(--shadow-soft)]" aria-label="Navigare principală">
+      <nav className="hidden md:flex gap-1 ml-auto bg-white/70 rounded-full p-1 shadow-(--shadow-soft)" aria-label="Navigare principală">
         {TABS.map(t => (
           <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}
-            className={`flex items-center gap-2 px-4 h-10 rounded-full font-display font-medium transition-colors ${tab === t.id ? 'bg-gradient-to-br from-pink to-rose text-white' : 'hover:bg-blush'}`}>
+            className={`flex items-center gap-2 px-4 h-10 rounded-full font-display font-medium transition-colors ${tab === t.id ? 'bg-linear-to-br from-pink to-rose text-white' : 'hover:bg-blush'}`}>
             <Glyph name={t.icon} size={18} />{t.label}
           </button>
         ))}
@@ -147,7 +147,7 @@ function AccountButton({ active, go }: { active: boolean; go: (h: string) => voi
   return (
     <button onClick={() => go('cont')} aria-current={active ? 'page' : undefined}
       aria-label={user ? `Contul meu (${user.email})` : 'Intră în cont'}
-      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 px-3 rounded-full font-display font-medium shadow-[var(--shadow-soft)] transition-colors ${active ? 'bg-gradient-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
+      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 px-3 rounded-full font-display font-medium shadow-(--shadow-soft) transition-colors ${active ? 'bg-linear-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
       <span className="relative">
         <Glyph name="user" size={20} />
         {user && <span className="absolute -right-1 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-ok ring-2 ring-white" aria-hidden />}
@@ -159,7 +159,7 @@ function AccountButton({ active, go }: { active: boolean; go: (h: string) => voi
 
 function TabBar({ tab, go }: { tab: string; go: (h: string) => void }) {
   return (
-    <nav className="md:hidden fixed z-20 bottom-3 left-3 right-3 bg-white/90 backdrop-blur rounded-[26px] shadow-[var(--shadow-pop)] flex p-1.5 pb-[max(6px,env(safe-area-inset-bottom))]" aria-label="Navigare">
+    <nav className="md:hidden fixed z-20 bottom-3 left-3 right-3 bg-white/90 backdrop-blur rounded-[26px] shadow-(--shadow-pop) flex p-1.5 pb-[max(6px,env(safe-area-inset-bottom))]" aria-label="Navigare">
       {TABS.map(t => (
         <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}
           className={`flex-1 flex flex-col items-center gap-0.5 py-2 rounded-[20px] text-xs font-bold transition-colors ${tab === t.id ? 'bg-blush text-rose' : 'text-ink-soft'}`}>

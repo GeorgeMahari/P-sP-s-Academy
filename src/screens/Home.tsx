@@ -31,7 +31,7 @@ export default function Home({ nav }: { nav: Nav }) {
       {/* ── Hero */}
       <section className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-4 md:pt-2 overflow-x-clip">
         <div className="relative grid md:grid-cols-[1fr_1.1fr] items-center gap-2 md:gap-6">
-          <div className="relative z-[3] order-2 md:order-1 stagger">
+          <div className="relative z-3 order-2 md:order-1 stagger">
             <span className="chip">Academia „Ștefan cel Mare” · sesiunea de iarnă</span>
             <h1 className="mt-3 text-[clamp(2rem,5vw,3.25rem)] leading-[1.05] font-semibold">
               {greeting()}{p.name ? `, ${p.name}` : ''}! <br className="hidden sm:block" />
@@ -45,18 +45,18 @@ export default function Home({ nav }: { nav: Nav }) {
               <button className="btn btn-soft" onClick={() => nav.go('materii')}>Alege materia</button>
             </div>
             <div className="mt-5 flex flex-wrap gap-2 text-sm font-bold">
-              <span className="chip !bg-white !text-ink"><Glyph name="flame" size={16} className="text-rose" /> {streak} {streak === 1 ? 'zi' : 'zile'} la rând</span>
-              <span className="chip !bg-white !text-ink"><Glyph name="heart" size={16} className="text-rose" /> {Math.min(daily.count, daily.goal)}/{daily.goal} azi</span>
+              <span className="chip bg-white! text-ink!"><Glyph name="flame" size={16} className="text-rose" /> {streak} {streak === 1 ? 'zi' : 'zile'} la rând</span>
+              <span className="chip bg-white! text-ink!"><Glyph name="heart" size={16} className="text-rose" /> {Math.min(daily.count, daily.goal)}/{daily.goal} azi</span>
             </div>
           </div>
 
           {/* cat framed by giant words (Gloop-style layering) */}
-          <div className="relative order-1 md:order-2 h-[min(72vw,360px)] md:h-[470px]">
-            <div className="hero-word slide-left absolute z-[1] left-[-2%] top-[2%] text-[clamp(4.2rem,15vw,9.5rem)] opacity-70" aria-hidden>EXAMEN</div>
-            <div className="absolute z-[2] left-1/2 -translate-x-1/2 bottom-[2%] w-[min(86vw,440px)] md:w-[520px]">
+          <div className="relative order-1 md:order-2 h-[min(72vw,360px)] md:h-117.5">
+            <div className="hero-word slide-left absolute z-1 left-[-2%] top-[2%] text-[clamp(4.2rem,15vw,9.5rem)] opacity-70" aria-hidden>EXAMEN</div>
+            <div className="absolute z-2 left-1/2 -translate-x-1/2 bottom-[2%] w-[min(86vw,440px)] md:w-130">
               <Cat playful hat dropIn mood={goalDone ? 'idle' : 'idle'} say={null} />
             </div>
-            <div className="hero-word slide-right absolute z-[3] right-[-1%] bottom-[0%] text-[clamp(3.8rem,13vw,8.5rem)] opacity-80" aria-hidden>PâsPâs</div>
+            <div className="hero-word slide-right absolute z-3 right-[-1%] bottom-[0%] text-[clamp(3.8rem,13vw,8.5rem)] opacity-80" aria-hidden>PâsPâs</div>
           </div>
         </div>
       </section>
@@ -107,7 +107,7 @@ export default function Home({ nav }: { nav: Nav }) {
                     <div className="text-sm text-ink-soft">{s.correct}/{s.total} corecte · {fmtDuration(s.durationSec)} · {new Date(s.date).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })}</div>
                   </div>
                   {s.wrongIds.length > 0 && (
-                    <button className="btn btn-ghost !min-h-10 !px-3 text-sm" onClick={() => nav.start({ subjectId: s.subjectId, mode: 'review', label: 'Repet greșelile', ids: s.wrongIds })}>
+                    <button className="btn btn-ghost min-h-10! px-3! text-sm" onClick={() => nav.start({ subjectId: s.subjectId, mode: 'review', label: 'Repet greșelile', ids: s.wrongIds })}>
                       <Glyph name="redo" size={16} /><span className="hidden sm:inline">Repetă greșelile</span>
                     </button>
                   )}

@@ -92,7 +92,7 @@ function SignedIn({ email, nav }: { email: string; nav: Nav }) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <span className="grid place-items-center w-12 h-12 rounded-2xl bg-gradient-to-br from-pink to-rose text-white"><Glyph name="user" size={24} /></span>
+        <span className="grid place-items-center w-12 h-12 rounded-2xl bg-linear-to-br from-pink to-rose text-white"><Glyph name="user" size={24} /></span>
         <div className="min-w-0">
           <div className="font-display font-semibold truncate">{p.name || 'Contul tău'}</div>
           <div className="text-sm text-ink-soft truncate">{email}</div>

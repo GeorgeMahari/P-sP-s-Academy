@@ -40,7 +40,7 @@ export default function Progress({ nav }: { nav: Nav }) {
           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Obiectiv zilnic">
             {[5, 10, 20, 30].map(g => (
               <button key={g} role="radio" aria-checked={daily.goal === g} onClick={() => setGoal(g)}
-                className={`btn !min-h-11 ${daily.goal === g ? 'btn-primary' : 'btn-soft'}`}>{g}</button>
+                className={`btn min-h-11! ${daily.goal === g ? 'btn-primary' : 'btn-soft'}`}>{g}</button>
             ))}
           </div>
           <div className="mt-4"><Bar pct={Math.round((Math.min(daily.count, daily.goal) / daily.goal) * 100)} label="Obiectiv azi" /></div>
@@ -87,7 +87,7 @@ export default function Progress({ nav }: { nav: Nav }) {
             const got = p.achievements[a.id]
             return (
               <div key={a.id} className={`card p-4 ${got ? '' : 'opacity-55 grayscale'}`}>
-                <span className={`grid place-items-center w-12 h-12 rounded-2xl ${got ? 'bg-gradient-to-br from-pink to-rose text-white' : 'bg-blush text-ink-soft'}`}><Glyph name={a.emojiless} size={24} /></span>
+                <span className={`grid place-items-center w-12 h-12 rounded-2xl ${got ? 'bg-linear-to-br from-pink to-rose text-white' : 'bg-blush text-ink-soft'}`}><Glyph name={a.emojiless} size={24} /></span>
                 <div className="mt-2 font-display font-semibold leading-tight">{a.title}</div>
                 <div className="text-xs text-ink-soft mt-0.5">{a.description}</div>
                 {got && <div className="text-[11px] font-bold text-rose mt-1">{new Date(got).toLocaleDateString('ro-RO')}</div>}
@@ -117,8 +117,8 @@ export default function Progress({ nav }: { nav: Nav }) {
         ) : (
           <div className="card p-4 flex flex-wrap items-center gap-3">
             <span className="text-sm font-bold">Sigur? Se șterg răspunsurile, seriile și realizările. Nu se poate anula.</span>
-            <button className="btn !min-h-10 bg-bad text-white" onClick={() => { resetProgress(); setConfirmReset(false) }}>Da, resetează</button>
-            <button className="btn btn-soft !min-h-10" onClick={() => setConfirmReset(false)}>Anulează</button>
+            <button className="btn min-h-10! bg-bad text-white" onClick={() => { resetProgress(); setConfirmReset(false) }}>Da, resetează</button>
+            <button className="btn btn-soft min-h-10!" onClick={() => setConfirmReset(false)}>Anulează</button>
           </div>
         )}
       </section>

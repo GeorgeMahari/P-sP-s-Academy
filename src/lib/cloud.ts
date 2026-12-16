@@ -106,7 +106,12 @@ export async function signIn(email: string, password: string): Promise<AuthResul
 
 export async function signUp(email: string, password: string): Promise<AuthResult> {
   if (!sb) return { ok: false, error: 'Conturile nu sunt configurate.' }
-  const { data, error } = await sb.auth.signUp({ email: email.trim(), password })
+  const { data, error } = await sb.auth.signUp({
+    email: email.trim(),
+    password,
+    // linkul din emailul de confirmare revine pe pagina de unde s-a creat contul (site-ul public sau localhost)
+    options: { emailRedirectTo: location.origin + location.pathname },
+  })
   if (error) return { ok: false, error: ro(error.message) }
   // Dacă în Supabase e activă confirmarea emailului, sesiunea apare abia după click pe link.
   return { ok: true, needsConfirm: !data.session }
