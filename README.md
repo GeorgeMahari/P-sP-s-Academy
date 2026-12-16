@@ -8,6 +8,15 @@ npm run dev     # server local
 npm run build   # dist/index.html (un singur fișier, gata de publicat)
 ```
 
+## Conturi și sincronizare (Supabase)
+Opțional: fără configurare, site-ul merge doar local, ca înainte.
+1. Creează un proiect gratuit pe [supabase.com](https://supabase.com).
+2. SQL Editor → rulează `db/schema.sql` (un singur tabel, `progress`, cu reguli RLS).
+3. Copiază `.env.example` în `.env.local` și completează URL-ul și cheia `anon` (Project Settings → API).
+4. Repornește `npm run dev`. În header apare butonul „Intră în cont”.
+
+Utilizatorii (email + parolă) sunt în `auth.users`, gestionat de Supabase. Progresul fiecăruia e un rând JSON în `public.progress`.
+
 ## Structură
 - `src/data/types.ts` — tipurile (Subject, Module, Question) + formatul compact de scriere a întrebărilor
 - `src/data/subjects.ts` — definițiile materiilor și modulelor (10 materii; 2 cu întrebări)

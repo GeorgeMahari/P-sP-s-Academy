@@ -122,3 +122,44 @@ export function resetProgress() {
   state = fresh()
   save()
 }
+
+/** Înlocuiește tot progresul (de ex. cu cel adus din cloud). */
+export function replaceProgress(next: ProgressState) {
+  state = { ...fresh(), ...next }
+  save()
+}
+
+/** Ascultă orice schimbare de progres (folosit pentru sincronizarea în cloud). */
+export function subscribeProgress(cb: () => void) {
+  listeners.add(cb)
+  return () => { listeners.delete(cb) }
+}
+
+/**
+ * Unește două versiuni ale progresului (local + cloud) fără să piardă nimic:
+ * la fiecare întrebare câștigă răspunsul mai recent, sesiunile și realizările se reunesc,
+ * seriile și contorul zilnic iau valoarea cea mai nouă / cea mai mare.
+ */
+export function mergeProgress(a: ProgressState, b: Partial<ProgressState>): ProgressState {
+  const B = { ...fresh(), ...b }
+  const answers = { ...a.answers }
+  for (const [id, r] of Object.entries(B.answers)) if (!answers[id] || r.lastAt > answers[id].lastAt) answers[id] = r
+
+  const seen = new Set<string>()
+  const sessions = [...a.sessions, ...B.sessions]
+    .filter(s => !seen.has(s.id) && seen.add(s.id))
+    .sort((x, y) => y.date - x.date)
+    .slice(0, 60)
+
+  const achievements = { ...a.achievements }
+  for (const [id, t] of Object.entries(B.achievements)) achievements[id] = achievements[id] ? Math.min(achievements[id], t) : t
+
+  const later = a.streak.lastDay >= B.streak.lastDay ? a.streak : B.streak
+  const streak = { ...later, best: Math.max(a.streak.best, B.streak.best) }
+
+  const daily = a.daily.day === B.daily.day
+    ? { ...a.daily, count: Math.max(a.daily.count, B.daily.count) }
+    : a.daily.day > B.daily.day ? a.daily : B.daily
+
+  return { ...a, name: a.name || B.name, answers, sessions, streak, daily, achievements }
+}

@@ -4,6 +4,7 @@ import SubjectCard from '../components/SubjectCard'
 import { Bar, Glyph, Ring } from '../components/ui'
 import { QUESTIONS, SUBJECTS, subjectById } from '../data/subjects'
 import { dailyFor, streakFor, useProgress } from '../lib/progress'
+import { cloudEnabled } from '../lib/cloud'
 import { fmtDuration, mastery } from '../lib/quiz'
 
 const greeting = () => {
@@ -135,7 +136,9 @@ function Stat({ icon, value, label }: { icon: 'check' | 'flame'; value: number; 
 export function Footer() {
   return (
     <footer className="max-w-6xl mx-auto px-4 sm:px-6 mt-12 text-xs text-ink-soft leading-relaxed max-w-3xl">
-      Întrebările sunt create pentru exersare pe baza tematicii oficiale de examen, a Codului civil al RM (inclusiv modificările Legii nr. 251/2025) și a Codului de procedură penală. Verifică-le întotdeauna cu suportul de curs și cu redacția legii în vigoare. Progresul se păstrează doar în acest browser.
+      Întrebările sunt create pentru exersare pe baza tematicii oficiale de examen, a Codului civil al RM (inclusiv modificările Legii nr. 251/2025) și a Codului de procedură penală. Verifică-le întotdeauna cu suportul de curs și cu redacția legii în vigoare. {cloudEnabled
+        ? 'Fără cont, progresul se păstrează doar în acest browser; cu cont, se salvează în cloud.'
+        : 'Progresul se păstrează doar în acest browser.'}
     </footer>
   )
 }

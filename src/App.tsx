@@ -11,6 +11,8 @@ import SubjectDetail from './screens/SubjectDetail'
 import Quiz from './screens/Quiz'
 import Results from './screens/Results'
 import Progress from './screens/Progress'
+import Account from './screens/Account'
+import { cloudEnabled, useCloud } from './lib/cloud'
 
 export interface StartOpts { subjectId: string; mode: QuizMode; moduleId?: string; label: string; ids?: string[] }
 export interface Nav {
@@ -72,6 +74,7 @@ export default function App() {
   else if (result) screen = <Results session={result} nav={nav} />
   else if (route === 'materii') screen = <Subjects nav={nav} />
   else if (route === 'progres') screen = <Progress nav={nav} />
+  else if (route === 'cont' && cloudEnabled) screen = <Account nav={nav} />
   else if (route.startsWith('materie-') && subjectById(route.slice(8))) screen = <SubjectDetail subject={subjectById(route.slice(8))!} nav={nav} />
   else screen = <Home nav={nav} />
 
@@ -134,7 +137,23 @@ function Header({ tab, go, hidden }: { tab: string; go: (h: string) => void; hid
           </button>
         ))}
       </nav>
+      {cloudEnabled && <AccountButton active={tab === 'cont'} go={go} />}
     </header>
+  )
+}
+
+function AccountButton({ active, go }: { active: boolean; go: (h: string) => void }) {
+  const { user } = useCloud()
+  return (
+    <button onClick={() => go('cont')} aria-current={active ? 'page' : undefined}
+      aria-label={user ? `Contul meu (${user.email})` : 'Intră în cont'}
+      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 px-3 rounded-full font-display font-medium shadow-[var(--shadow-soft)] transition-colors ${active ? 'bg-gradient-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
+      <span className="relative">
+        <Glyph name="user" size={20} />
+        {user && <span className="absolute -right-1 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-ok ring-2 ring-white" aria-hidden />}
+      </span>
+      <span className="hidden sm:inline">{user ? 'Contul meu' : 'Intră în cont'}</span>
+    </button>
   )
 }
 
