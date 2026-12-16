@@ -32,7 +32,7 @@ Utilizatorii (email + parolă) sunt în `auth.users`, gestionat de Supabase. Pro
 - `src/lib/achievements.ts` — realizări
 - `src/components/Cat.tsx` — mascota PâsPâs (SVG inline animat cu CSS: respirație, clipit, coadă, urechi, minge de lână, rostogolire, ochi care urmăresc cursorul, „miau” la click; stări: idle / study / happy / confused / sleep)
 - `src/components/SubjectIcon.tsx` — iconițele kawaii ale materiilor
-- `src/screens/*` — Acasă, Materii, Materie (module), Quiz, Rezultate, Progres
+- `src/screens/*` — Acasă, Materii, Materie (module), Quiz, Rezultate, Progres, Autentificare (`#autentificare`), Profil (`#profil`)
 
 ## Cum adaugi o materie nouă
 1. Creează `src/data/questions/<materie>.ts` cu rânduri `[modul, temă, întrebare, [variante], indexCorect, explicație]`.

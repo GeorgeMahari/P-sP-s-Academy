@@ -14,9 +14,10 @@ const sb = url && key ? createClient(url, key) : null
 export const cloudEnabled = !!sb
 
 export type SyncStatus = 'idle' | 'saving' | 'saved' | 'offline'
-interface CloudState { user: User | null; ready: boolean; status: SyncStatus; lastSync: number }
+/** recovery = utilizatorul a venit din emailul „Resetează parola” și trebuie să-și aleagă una nouă. */
+interface CloudState { user: User | null; ready: boolean; status: SyncStatus; lastSync: number; recovery: boolean }
 
-let cs: CloudState = { user: null, ready: !sb, status: 'idle', lastSync: 0 }
+let cs: CloudState = { user: null, ready: !sb, status: 'idle', lastSync: 0, recovery: false }
 const subs = new Set<() => void>()
 const set = (patch: Partial<CloudState>) => { cs = { ...cs, ...patch }; subs.forEach(f => f()) }
 
@@ -79,8 +80,8 @@ if (sb) {
   })
   sb.auth.onAuthStateChange((event, session) => {
     const prev = cs.user?.id
-    set({ user: session?.user ?? null, ready: true })
-    if (event === 'SIGNED_IN' && session && session.user.id !== prev) void syncNow()
+    set({ user: session?.user ?? null, ready: true, ...(event === 'PASSWORD_RECOVERY' ? { recovery: true } : {}) })
+    if ((event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') && session && session.user.id !== prev) void syncNow()
   })
 }
 
@@ -110,11 +111,28 @@ export async function signUp(email: string, password: string): Promise<AuthResul
     email: email.trim(),
     password,
     // linkul din emailul de confirmare revine pe pagina de unde s-a creat contul (site-ul public sau localhost)
-    options: { emailRedirectTo: location.origin + location.pathname },
+    options: { emailRedirectTo: backHere() },
   })
   if (error) return { ok: false, error: ro(error.message) }
   // Dacă în Supabase e activă confirmarea emailului, sesiunea apare abia după click pe link.
   return { ok: true, needsConfirm: !data.session }
+}
+
+const backHere = () => location.origin + location.pathname
+
+/** Trimite emailul cu link de resetare; linkul revine pe site și deschide Profilul cu formularul de parolă nouă. */
+export async function resetPassword(email: string): Promise<AuthResult> {
+  if (!sb) return { ok: false, error: 'Conturile nu sunt configurate.' }
+  const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: backHere() })
+  return error ? { ok: false, error: ro(error.message) } : { ok: true }
+}
+
+export async function updatePassword(password: string): Promise<AuthResult> {
+  if (!sb) return { ok: false, error: 'Conturile nu sunt configurate.' }
+  const { error } = await sb.auth.updateUser({ password })
+  if (error) return { ok: false, error: /different from the old/i.test(error.message) ? 'Parola nouă trebuie să fie diferită de cea veche.' : ro(error.message) }
+  set({ recovery: false })
+  return { ok: true }
 }
 
 export async function signOut() {
@@ -122,6 +140,6 @@ export async function signOut() {
   clearTimeout(timer)
   await syncNow()            // nu pierdem ultimele răspunsuri
   await sb.auth.signOut()
-  set({ user: null, status: 'idle', lastSync: 0 })
+  set({ user: null, status: 'idle', lastSync: 0, recovery: false })
   resetProgress()            // pe acest dispozitiv nu mai rămâne progresul contului
 }

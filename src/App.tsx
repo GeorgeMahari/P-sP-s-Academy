@@ -11,8 +11,12 @@ import SubjectDetail from './screens/SubjectDetail'
 import Quiz from './screens/Quiz'
 import Results from './screens/Results'
 import Progress from './screens/Progress'
-import Account from './screens/Account'
+import Auth from './screens/Auth'
+import Profile from './screens/Profile'
 import { cloudEnabled, useCloud } from './lib/cloud'
+import { useProgress } from './lib/progress'
+
+const ACCOUNT_ROUTES = ['profil', 'autentificare', 'cont']
 
 export interface StartOpts { subjectId: string; mode: QuizMode; moduleId?: string; label: string; ids?: string[] }
 export interface Nav {
@@ -38,6 +42,14 @@ export default function App() {
   }, [])
 
   useEffect(() => { saveActive(session && !session.finished ? session : null) }, [session])
+
+  // Pagina de cont potrivită stării: după login → Profil; fără cont → Autentificare; linkul de resetare → Profil.
+  const { user, ready, recovery } = useCloud()
+  useEffect(() => {
+    if (!cloudEnabled || !ready) return
+    const want = user ? 'profil' : 'autentificare'
+    if ((ACCOUNT_ROUTES.includes(route) && route !== want) || (recovery && route !== 'profil')) location.replace(`#${want}`)
+  }, [route, user, ready, recovery])
 
   const go = useCallback((h: string) => {
     setInQuiz(false); setResult(null)
@@ -74,7 +86,9 @@ export default function App() {
   else if (result) screen = <Results session={result} nav={nav} />
   else if (route === 'materii') screen = <Subjects nav={nav} />
   else if (route === 'progres') screen = <Progress nav={nav} />
-  else if (route === 'cont' && cloudEnabled) screen = <Account nav={nav} />
+  else if (ACCOUNT_ROUTES.includes(route) && cloudEnabled) screen = !ready
+    ? <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6"><div className="card p-6 text-ink-soft" aria-busy="true">Se încarcă…</div></div>
+    : user ? <Profile user={user} nav={nav} /> : <Auth />
   else if (route.startsWith('materie-') && subjectById(route.slice(8))) screen = <SubjectDetail subject={subjectById(route.slice(8))!} nav={nav} />
   else screen = <Home nav={nav} />
 
@@ -137,22 +151,23 @@ function Header({ tab, go, hidden }: { tab: string; go: (h: string) => void; hid
           </button>
         ))}
       </nav>
-      {cloudEnabled && <AccountButton active={tab === 'cont'} go={go} />}
+      {cloudEnabled && <AccountButton active={ACCOUNT_ROUTES.includes(tab)} go={go} />}
     </header>
   )
 }
 
 function AccountButton({ active, go }: { active: boolean; go: (h: string) => void }) {
   const { user } = useCloud()
+  const { name } = useProgress()
+  const initial = (name || user?.email || '').trim().charAt(0).toUpperCase()
   return (
-    <button onClick={() => go('cont')} aria-current={active ? 'page' : undefined}
-      aria-label={user ? `Contul meu (${user.email})` : 'Intră în cont'}
-      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 px-3 rounded-full font-display font-medium shadow-(--shadow-soft) transition-colors ${active ? 'bg-linear-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
-      <span className="relative">
-        <Glyph name="user" size={20} />
-        {user && <span className="absolute -right-1 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-ok ring-2 ring-white" aria-hidden />}
-      </span>
-      <span className="hidden sm:inline">{user ? 'Contul meu' : 'Intră în cont'}</span>
+    <button onClick={() => go(user ? 'profil' : 'autentificare')} aria-current={active ? 'page' : undefined}
+      aria-label={user ? `Profilul meu (${user.email})` : 'Intră în cont'}
+      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 rounded-full font-display font-medium shadow-(--shadow-soft) transition-colors ${user ? 'pl-1 pr-1 sm:pr-4' : 'px-3'} ${active ? 'bg-linear-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
+      {user
+        ? <span className={`grid place-items-center w-9 h-9 rounded-full font-bold ${active ? 'bg-white/25' : 'bg-linear-to-br from-pink to-rose text-white'}`} aria-hidden>{initial}</span>
+        : <Glyph name="user" size={20} />}
+      <span className="hidden sm:inline">{user ? (name || 'Profil') : 'Intră în cont'}</span>
     </button>
   )
 }

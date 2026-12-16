@@ -21,7 +21,13 @@
 }
 
 :root { color-scheme: light; }
-* { box-sizing: border-box; min-width: 0; }
+/* Element defaults live in the base layer: unlayered rules would beat every Tailwind utility
+   (e.g. `button { color: inherit }` silently cancelled text-rose on buttons, `*` cancelled min-w-*). */
+@layer base {
+  * { box-sizing: border-box; min-width: 0; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.005em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+}
 html, body, #root { min-height: 100%; }
 body {
   margin: 0;
@@ -38,8 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.005em; }
-button { font: inherit; color: inherit; cursor: pointer; }
+.font-display { letter-spacing: -0.005em; }
 :focus-visible { outline: 3px solid var(--color-rose); outline-offset: 3px; border-radius: 14px; }
 
 /* floating decorative dots in the pastel background */
@@ -231,6 +236,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* confetti dots on results */
 .confetti i { position: absolute; width: 10px; height: 10px; border-radius: 3px; animation: conf 2.6s ease-out both; }
 @keyframes conf { from { transform: translateY(-20px) rotate(0); opacity: 1 } to { transform: translateY(260px) rotate(540deg); opacity: 0 } }
+
+/* ── Autentificare & profil */
+/* segmented control: one pill glides between two equal tabs (FRONTEND §4.6) */
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--color-blush); }
+.seg > button { position: relative; z-index: 1; min-height: 42px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; color: var(--color-ink-soft); transition: color .25s; }
+.seg > button[aria-selected="true"] { color: var(--color-ink); }
+.seg > .pill { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: #fff; box-shadow: var(--shadow-soft);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s var(--ease-spring); }
+
+/* text field with a leading icon and an optional trailing button */
+.field { position: relative; display: flex; align-items: center; margin-top: .4rem; }
+.field > .lead { position: absolute; left: 14px; color: var(--color-pink); pointer-events: none; transition: color .2s; }
+.field:focus-within > .lead { color: var(--color-rose); }
+.field input { width: 100%; height: 50px; padding: 0 3rem 0 2.75rem; border-radius: 18px; border: 2px solid var(--color-blush); background: #fff; font-size: 1rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+.field input:focus { border-color: var(--color-rose); box-shadow: 0 0 0 4px rgba(236,120,165,.15); }
+.field input[aria-invalid="true"] { border-color: var(--color-bad); }
+.field > .trail { position: absolute; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--color-ink-soft); }
+.field > .trail:hover { color: var(--color-rose); }
+
+/* icon crossfade with blur, reads as a morph (FRONTEND §2.3) */
+.icon-swap { display: grid; }
+.icon-swap > * { grid-area: 1 / 1; transition: opacity .16s var(--ease-land), filter .16s var(--ease-land), transform .16s var(--ease-land); }
+.icon-swap[data-state="a"] > .b, .icon-swap[data-state="b"] > .a { opacity: 0; filter: blur(4px); transform: scale(.6); }
+
+/* message area under forms: fades in, keeps its height so nothing jumps */
+.msg { min-height: 1.5rem; }
+.msg > * { animation: rise .35s var(--ease-land) both; }
+
+.avatar { display: grid; place-items: center; border-radius: 30px; background: linear-gradient(135deg, #F7A8C4, #EC78A5); color: #fff; font-family: var(--font-display); font-weight: 700; box-shadow: var(--shadow-pop); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
