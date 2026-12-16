@@ -2,6 +2,7 @@ import type { Question, Subject } from './types'
 import { succesiuniQuestions } from './questions/succesiuni'
 import { procesualPenalQuestions } from './questions/procesualPenal'
 import { dreptPenalQuestions } from './questions/dreptPenal'
+import { mediuQuestions } from './questions/mediu'
 
 export const SUBJECTS: Subject[] = [
   {
@@ -61,7 +62,22 @@ export const SUBJECTS: Subject[] = [
   },
   { id: 'procesual-civil', name: 'Drept procesual civil', short: 'Procesual civil', description: 'Acțiunea civilă, competența, procedura în fața instanței.', icon: 'scales', tint: '#D9F1EA', modules: [], comingSoon: true },
   { id: 'familiei', name: 'Dreptul familiei', short: 'Familie', description: 'Căsătoria, raporturile dintre soți, filiația, ocrotirea copilului.', icon: 'family', tint: '#FFE3EA', modules: [], comingSoon: true },
-  { id: 'mediului', name: 'Dreptul mediului', short: 'Mediu', description: 'Protecția mediului, folosirea resurselor naturale, răspunderea ecologică.', icon: 'leaf', tint: '#DDF3E2', modules: [], comingSoon: true },
+  {
+    id: 'mediului',
+    name: 'Dreptul mediului',
+    short: 'Mediu',
+    description: 'Principii, raportul juridic, răspunderea, regimul apei, solului, aerului, subsolului, florei și faunei, dauna de mediu.',
+    icon: 'leaf',
+    tint: '#DDF3E2',
+    source: 'Tematica de examen · 5 subiecte, împărțite în 17 teme',
+    modules: [
+      { id: 'ramura', title: 'Ramură a dreptului public: obiective și principii', topics: '1–3' },
+      { id: 'raport', title: 'Raportul juridic de mediu și izvoarele', topics: '4–5' },
+      { id: 'raspundere', title: 'Răspunderea penală, contravențională, internațională și patrimonială', topics: '6–9' },
+      { id: 'regim', title: 'Regimul apei, solului, aerului, subsolului, florei și faunei', topics: '10–15' },
+      { id: 'dauna', title: 'Dauna de mediu și dauna civilă; deteriorare vs. distrugere', topics: '16–17' },
+    ],
+  },
   { id: 'transportului', name: 'Dreptul transportului', short: 'Transport', description: 'Contractele de transport, siguranța traficului, răspunderea transportatorului.', icon: 'car', tint: '#FFF0D6', modules: [], comingSoon: true },
   { id: 'criminalistica', name: 'Criminalistică', short: 'Criminalistică', description: 'Tehnica, tactica și metodica criminalistică.', icon: 'fingerprint', tint: '#FFF0C9', modules: [], comingSoon: true },
   { id: 'administrativ', name: 'Drept administrativ', short: 'Administrativ', description: 'Administrația publică și actul administrativ.', icon: 'stamp', tint: '#E4F3D6', modules: [], comingSoon: true },
@@ -72,7 +88,7 @@ export const SUBJECTS: Subject[] = [
 const topicNo = (q: Question) => parseInt(q.topic, 10) || 0
 
 // Sortare stabilă după temă: ID-urile rămân cele din ordinea de scriere, doar afișarea urmează chestionarul.
-export const QUESTIONS: Question[] = [...succesiuniQuestions, ...procesualPenalQuestions, ...dreptPenalQuestions]
+export const QUESTIONS: Question[] = [...succesiuniQuestions, ...procesualPenalQuestions, ...dreptPenalQuestions, ...mediuQuestions]
   .map((q, i) => ({ q, i }))
   .sort((a, b) => a.q.subjectId.localeCompare(b.q.subjectId) || topicNo(a.q) - topicNo(b.q) || a.i - b.i)
   .map(({ q }) => q)
