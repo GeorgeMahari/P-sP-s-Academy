@@ -14,7 +14,6 @@ import Progress from './screens/Progress'
 import Auth from './screens/Auth'
 import Profile from './screens/Profile'
 import { cloudEnabled, useCloud } from './lib/cloud'
-import { useProgress } from './lib/progress'
 
 const ACCOUNT_ROUTES = ['profil', 'autentificare', 'cont']
 
@@ -92,7 +91,7 @@ export default function App() {
   else if (route.startsWith('materie-') && subjectById(route.slice(8))) screen = <SubjectDetail subject={subjectById(route.slice(8))!} nav={nav} />
   else screen = <Home nav={nav} />
 
-  const tab = inQuiz || result ? '' : route.startsWith('materie') ? 'materii' : route
+  const tab = inQuiz || result ? '' : route.startsWith('materie') ? 'materii' : ACCOUNT_ROUTES.includes(route) ? 'profil' : route
   const showBgCat = !inQuiz && !result && route !== 'acasa' && route !== ''
 
   return (
@@ -133,6 +132,8 @@ const TABS: { id: string; label: string; icon: GlyphName }[] = [
   { id: 'acasa', label: 'Acasă', icon: 'home' },
   { id: 'materii', label: 'Materii', icon: 'book' },
   { id: 'progres', label: 'Progres', icon: 'trophy' },
+  // Profil: fără cont, App redirecționează spre pagina de autentificare
+  ...(cloudEnabled ? [{ id: 'profil', label: 'Profil', icon: 'user' as GlyphName }] : []),
 ]
 
 function Header({ tab, go, hidden }: { tab: string; go: (h: string) => void; hidden: boolean }) {
@@ -151,24 +152,7 @@ function Header({ tab, go, hidden }: { tab: string; go: (h: string) => void; hid
           </button>
         ))}
       </nav>
-      {cloudEnabled && <AccountButton active={ACCOUNT_ROUTES.includes(tab)} go={go} />}
     </header>
-  )
-}
-
-function AccountButton({ active, go }: { active: boolean; go: (h: string) => void }) {
-  const { user } = useCloud()
-  const { name } = useProgress()
-  const initial = (name || user?.email || '').trim().charAt(0).toUpperCase()
-  return (
-    <button onClick={() => go(user ? 'profil' : 'autentificare')} aria-current={active ? 'page' : undefined}
-      aria-label={user ? `Profilul meu (${user.email})` : 'Intră în cont'}
-      className={`ml-auto md:ml-0 flex items-center gap-2 h-11 min-w-11 rounded-full font-display font-medium shadow-(--shadow-soft) transition-colors ${user ? 'pl-1 pr-1 sm:pr-4' : 'px-3'} ${active ? 'bg-linear-to-br from-pink to-rose text-white' : 'bg-white/80 hover:bg-blush'}`}>
-      {user
-        ? <span className={`grid place-items-center w-9 h-9 rounded-full font-bold ${active ? 'bg-white/25' : 'bg-linear-to-br from-pink to-rose text-white'}`} aria-hidden>{initial}</span>
-        : <Glyph name="user" size={20} />}
-      <span className="hidden sm:inline">{user ? (name || 'Profil') : 'Intră în cont'}</span>
-    </button>
   )
 }
 
