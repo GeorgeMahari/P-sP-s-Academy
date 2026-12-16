@@ -1,6 +1,7 @@
 import type { Question, Subject } from './types'
 import { succesiuniQuestions } from './questions/succesiuni'
 import { procesualPenalQuestions } from './questions/procesualPenal'
+import { dreptPenalQuestions } from './questions/dreptPenal'
 
 export const SUBJECTS: Subject[] = [
   {
@@ -41,7 +42,23 @@ export const SUBJECTS: Subject[] = [
       { id: 'ji', title: 'Judecătorul de instrucție', topics: '45–60' },
     ],
   },
-  { id: 'drept-penal', name: 'Drept penal', short: 'Penal', description: 'Infracțiunea, răspunderea penală, pedepsele.', icon: 'gavel', tint: '#FFE3D3', modules: [], comingSoon: true },
+  {
+    id: 'drept-penal',
+    name: 'Drept penal — Partea specială',
+    short: 'Penal',
+    description: 'Infracțiuni contra persoanei, patrimoniului, familiei, sănătății publice și drepturilor cetățenilor.',
+    icon: 'gavel',
+    tint: '#FFE3D3',
+    source: 'Suport de curs „Dreptul penal. Infracțiuni. Partea specială” · 6 prelegeri · 52 de teme',
+    modules: [
+      { id: 'drepturi', title: 'Drepturile politice, de muncă și alte drepturi constituționale', topics: '1–8' },
+      { id: 'sanatate', title: 'Sănătatea publică și conviețuirea socială', topics: '9–18' },
+      { id: 'viata', title: 'Viața și sănătatea persoanei', topics: '19–28' },
+      { id: 'sexual', title: 'Viața sexuală a persoanei', topics: '29–34' },
+      { id: 'patrimoniu', title: 'Patrimoniul', topics: '35–44' },
+      { id: 'familie', title: 'Familia și minorii', topics: '45–52' },
+    ],
+  },
   { id: 'procesual-civil', name: 'Drept procesual civil', short: 'Procesual civil', description: 'Acțiunea civilă, competența, procedura în fața instanței.', icon: 'scales', tint: '#D9F1EA', modules: [], comingSoon: true },
   { id: 'constitutional', name: 'Drept constituțional', short: 'Constituțional', description: 'Constituția, drepturile fundamentale, autoritățile publice.', icon: 'constitution', tint: '#DDEBFF', modules: [], comingSoon: true },
   { id: 'criminalistica', name: 'Criminalistică', short: 'Criminalistică', description: 'Tehnica, tactica și metodica criminalistică.', icon: 'fingerprint', tint: '#FFF0C9', modules: [], comingSoon: true },
@@ -51,7 +68,14 @@ export const SUBJECTS: Subject[] = [
   { id: 'activitate-politie', name: 'Activitatea poliției', short: 'Poliție', description: 'Statutul, atribuțiile și etica polițistului.', icon: 'shield', tint: '#DCE4FF', modules: [], comingSoon: true },
 ]
 
-export const QUESTIONS: Question[] = [...succesiuniQuestions, ...procesualPenalQuestions]
+/** Numărul temei din chestionar ("12. …" → 12), ca întrebările adăugate ulterior să apară lângă tema lor. */
+const topicNo = (q: Question) => parseInt(q.topic, 10) || 0
+
+// Sortare stabilă după temă: ID-urile rămân cele din ordinea de scriere, doar afișarea urmează chestionarul.
+export const QUESTIONS: Question[] = [...succesiuniQuestions, ...procesualPenalQuestions, ...dreptPenalQuestions]
+  .map((q, i) => ({ q, i }))
+  .sort((a, b) => a.q.subjectId.localeCompare(b.q.subjectId) || topicNo(a.q) - topicNo(b.q) || a.i - b.i)
+  .map(({ q }) => q)
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map(q => [q.id, q]))
 
