@@ -25,7 +25,7 @@ const TUFTS: Tuft[] = (() => {
     const depth = r()                                // 0 = departe, 1 = aproape
     const near = depth > 0.78
     const rightward = r() > 0.3                      // briza bate mai ales spre dreapta
-    const size = near ? between(56, 80) : between(30, 46) * (0.75 + depth * 0.45)
+    const size = near ? between(60, 86) : between(34, 52) * (0.75 + depth * 0.45)
     const drift = between(55, 95) * (rightward ? 1 : -1)
     const duration = near ? between(26, 36) : between(38, 70)   // ce e aproape trece mai repede (paralaxă)
     return {
@@ -37,7 +37,7 @@ const TUFTS: Tuft[] = (() => {
         width: size, height: size,
         '--dx': `${drift}vw`,
         '--dy': `${between(-22, 10)}vh`,                       // puful urcă ușor
-        '--o': (near ? between(0.75, 0.92) : between(0.55, 0.8)).toFixed(2),
+        '--o': (near ? between(0.85, 1) : between(0.7, 0.92)).toFixed(2),
         '--t': `${duration.toFixed(1)}s`,
         '--d': `${(-r() * duration).toFixed(1)}s`,             // pornește din mijlocul drumului: ecranul nu e gol la încărcare
         '--sw': `${between(10, 28).toFixed(0)}px`,
@@ -67,7 +67,7 @@ function hairs(seed: number, s: HairSpec): Hair[] {
     const ex = ox + Math.cos(a) * L, ey = oy + Math.sin(a) * L
     const bend = (r() - 0.5) * L * 0.6                           // curbură perpendiculară: fire ondulate, nu raze
     const qx = (ox + ex) / 2 - Math.sin(a) * bend, qy = (oy + ey) / 2 + Math.cos(a) * bend
-    return { d: `M${f(ox)} ${f(oy)}Q${f(qx)} ${f(qy)} ${f(ex)} ${f(ey)}`, w: 0.8 + r() * 0.7, o: 0.6 + r() * 0.4 }
+    return { d: `M${f(ox)} ${f(oy)}Q${f(qx)} ${f(qy)} ${f(ex)} ${f(ey)}`, w: 0.9 + r() * 0.7, o: 0.7 + r() * 0.3 }
   })
 }
 
@@ -96,11 +96,11 @@ function FurLayer() {
           {/* estompare fină + umbră roz abia vizibilă: albul se citește pe roz-pal fără contur dur */}
           <filter id="fur-soft" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="0.3" result="b" />
-            <feDropShadow in="b" dx="0" dy="0.5" stdDeviation="1.1" floodColor="#D9578A" floodOpacity="0.6" />
+            <feDropShadow in="b" dx="0" dy="0.5" stdDeviation="1.2" floodColor="#D9578A" floodOpacity="0.78" />
           </filter>
           <radialGradient id="fur-core">
             <stop offset="0" stopColor="#fff" stopOpacity="1" />
-            <stop offset="0.5" stopColor="#FFFDFB" stopOpacity="0.75" />
+            <stop offset="0.5" stopColor="#FFFDFB" stopOpacity="0.85" />
             <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </radialGradient>
           {SHAPES.map(s => (
