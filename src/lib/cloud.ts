@@ -1,6 +1,6 @@
 import { createClient, type User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
-import { getProgress, mergeProgress, replaceProgress, resetProgress, subscribeProgress, type ProgressState } from './progress'
+import { getProgress, mergeProgress, replaceProgress, resetProgress, setName, subscribeProgress, type ProgressState } from './progress'
 
 /**
  * Conturi + sincronizarea progresului în Supabase.
@@ -40,7 +40,10 @@ async function syncNow(): Promise<void> {
       const { data, error } = await sb.from('progress').select('data').eq('user_id', uid).maybeSingle()
       if (error) throw error
       const local = getProgress()
-      const merged = data?.data ? mergeProgress(local, data.data as Partial<ProgressState>) : local
+      let merged = data?.data ? mergeProgress(local, data.data as Partial<ProgressState>) : local
+      // pseudonimul ales la înregistrare (salvat în cont) completează un profil fără nume, de ex. pe alt dispozitiv
+      const nick = cs.user!.user_metadata?.nickname as string | undefined
+      if (!merged.name && nick) merged = { ...merged, name: nick }
       if (JSON.stringify(merged) !== JSON.stringify(local)) {
         applying = true
         try { replaceProgress(merged) } finally { applying = false }
@@ -105,15 +108,20 @@ export async function signIn(email: string, password: string): Promise<AuthResul
   return error ? { ok: false, error: ro(error.message) } : { ok: true }
 }
 
-export async function signUp(email: string, password: string): Promise<AuthResult> {
+export async function signUp(email: string, password: string, nickname: string): Promise<AuthResult> {
   if (!sb) return { ok: false, error: 'Conturile nu sunt configurate.' }
+  const nick = nickname.trim().slice(0, 24)
   const { data, error } = await sb.auth.signUp({
     email: email.trim(),
     password,
-    // linkul din emailul de confirmare revine pe pagina de unde s-a creat contul (site-ul public sau localhost)
-    options: { emailRedirectTo: backHere() },
+    options: {
+      // linkul din emailul de confirmare revine pe pagina de unde s-a creat contul (site-ul public sau localhost)
+      emailRedirectTo: backHere(),
+      data: { nickname: nick },
+    },
   })
   if (error) return { ok: false, error: ro(error.message) }
+  setName(nick)
   // Dacă în Supabase e activă confirmarea emailului, sesiunea apare abia după click pe link.
   return { ok: true, needsConfirm: !data.session }
 }

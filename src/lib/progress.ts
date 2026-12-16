@@ -12,9 +12,18 @@ export interface SessionRecord {
   durationSec: number
   wrongIds: string[]
 }
+/** Personalizarea profilului. updatedAt decide, la sincronizare, care versiune (locală sau din cloud) câștigă. */
+export interface ProfileSettings {
+  color: string     // cheie din AVATAR_COLORS
+  icon: string      // 'initial' sau numele unei iconițe
+  motto: string
+  updatedAt: number
+}
+
 export interface ProgressState {
   version: 1
   name: string
+  profile: ProfileSettings
   answers: Record<string, AnswerRecord>
   sessions: SessionRecord[]
   streak: { lastDay: string; count: number; best: number }
@@ -29,6 +38,7 @@ export const todayKey = (d = new Date()) =>
 const fresh = (): ProgressState => ({
   version: 1,
   name: '',
+  profile: { color: 'rose', icon: 'initial', motto: '', updatedAt: 0 },
   answers: {},
   sessions: [],
   streak: { lastDay: '', count: 0, best: 0 },
@@ -115,7 +125,11 @@ export function setGoal(goal: number) {
 }
 
 export function setName(name: string) {
-  update(s => ({ ...s, name }))
+  update(s => ({ ...s, name, profile: { ...s.profile, updatedAt: Date.now() } }))
+}
+
+export function setProfile(patch: Partial<Omit<ProfileSettings, 'updatedAt'>>) {
+  update(s => ({ ...s, profile: { ...s.profile, ...patch, updatedAt: Date.now() } }))
 }
 
 export function resetProgress() {
@@ -161,5 +175,10 @@ export function mergeProgress(a: ProgressState, b: Partial<ProgressState>): Prog
     ? { ...a.daily, count: Math.max(a.daily.count, B.daily.count) }
     : a.daily.day > B.daily.day ? a.daily : B.daily
 
-  return { ...a, name: a.name || B.name, answers, sessions, streak, daily, achievements }
+  // numele și personalizarea vin împreună din versiunea editată mai recent
+  const cloudNewer = B.profile.updatedAt > a.profile.updatedAt
+  const name = cloudNewer ? B.name : (a.name || B.name)
+  const profile = cloudNewer ? B.profile : a.profile
+
+  return { ...a, name, profile, answers, sessions, streak, daily, achievements }
 }

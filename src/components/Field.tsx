@@ -39,6 +39,41 @@ export function PasswordField(props: InputProps & { label: string; hint?: string
   )
 }
 
+/**
+ * Parolă + confirmare, cu o listă de verificare care se bifează în timp ce scrii
+ * (în loc de o eroare apărută abia la trimitere).
+ */
+export function NewPasswordFields({ pw, pw2, onPw, onPw2, labels = ['Parolă', 'Repetă parola'], autoFocus }: {
+  pw: string; pw2: string; onPw: (v: string) => void; onPw2: (v: string) => void; labels?: [string, string]; autoFocus?: boolean
+}) {
+  const longEnough = pw.length >= 6
+  const match = pw2.length > 0 && pw === pw2
+  const mismatch = pw2.length > 0 && !pw.startsWith(pw2) && pw !== pw2   // greșit deja, nu doar neterminat
+  return (
+    <>
+      <PasswordField label={labels[0]} autoComplete="new-password" value={pw} onChange={e => onPw(e.target.value)} autoFocus={autoFocus} />
+      <PasswordField label={labels[1]} autoComplete="new-password" value={pw2} onChange={e => onPw2(e.target.value)}
+        error={mismatch ? 'Parolele nu coincid. Verifică ce ai scris.' : undefined} />
+      <ul className="mt-3 grid gap-1.5 text-sm" aria-live="polite">
+        <Check ok={longEnough} text={longEnough ? 'Cel puțin 6 caractere' : `Cel puțin 6 caractere (mai ${6 - pw.length})`} />
+        <Check ok={match} text="Parolele coincid" />
+      </ul>
+    </>
+  )
+}
+
+function Check({ ok, text }: { ok: boolean; text: string }) {
+  return (
+    <li className={`flex items-center gap-2 font-bold transition-colors ${ok ? 'text-ok' : 'text-ink-soft'}`}>
+      <span className={`grid place-items-center w-5 h-5 rounded-full transition-[background,transform] duration-300 ${ok ? 'bg-ok text-white scale-110' : 'bg-blush text-ink-soft/60'}`}>
+        <Glyph name={ok ? 'check' : 'x'} size={12} />
+      </span>
+      {text}
+      <span className="sr-only">{ok ? ': îndeplinit' : ': încă nu'}</span>
+    </li>
+  )
+}
+
 /** Zona de mesaje de sub formular: eroare (role=alert) sau confirmare (role=status). */
 export function FormMessage({ error, info }: { error?: string; info?: string }) {
   return (

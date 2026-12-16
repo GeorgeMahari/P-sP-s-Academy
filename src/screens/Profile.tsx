@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { User } from '@supabase/supabase-js'
 import type { Nav } from '../App'
-import { Field, FormMessage, PasswordField } from '../components/Field'
-import { Glyph, Ring } from '../components/ui'
+import { Avatar } from '../components/Avatar'
+import { AVATAR_COLORS, AVATAR_ICONS, avatarGradient, initialOf } from '../lib/avatar'
+import { Field, FormMessage, NewPasswordFields } from '../components/Field'
+import { Glyph, Ring, type GlyphName } from '../components/ui'
 import { QUESTIONS } from '../data/subjects'
 import { signOut, updatePassword, useCloud, type SyncStatus } from '../lib/cloud'
-import { setName, streakFor, useProgress } from '../lib/progress'
+import { setName, setProfile, streakFor, useProgress } from '../lib/progress'
 import { fmtDuration, mastery } from '../lib/quiz'
 import { Footer } from './Home'
 
@@ -15,7 +17,6 @@ export default function Profile({ user, nav }: { user: User; nav: Nav }) {
   const [leaving, setLeaving] = useState(false)
   const all = mastery(p, QUESTIONS.map(q => q.id))
   const totalTime = p.sessions.reduce((a, s) => a + s.durationSec, 0)
-  const initial = (p.name || user.email || '?').trim().charAt(0).toUpperCase()
   const since = new Date(user.created_at).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
@@ -24,9 +25,10 @@ export default function Profile({ user, nav }: { user: User; nav: Nav }) {
 
       {/* ── Cartea de vizită */}
       <section className="mt-5 card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
-        <div className="avatar w-20 h-20 text-4xl shrink-0" aria-hidden>{initial}</div>
+        <Avatar name={p.name} email={user.email} color={p.profile.color} icon={p.profile.icon} />
         <div className="min-w-0 flex-1">
           <div className="font-display text-2xl font-semibold truncate">{p.name || 'Student PâsPâs'}</div>
+          {p.profile.motto && <div className="text-rose font-semibold italic truncate">„{p.profile.motto}”</div>}
           <div className="text-ink-soft truncate">{user.email}</div>
           <div className="mt-2 flex flex-wrap gap-2">
             <span className="chip"><Glyph name="sparkle" size={14} /> Membru din {since}</span>
@@ -56,16 +58,66 @@ export default function Profile({ user, nav }: { user: User; nav: Nav }) {
       </button>
 
       {/* ── Setări */}
-      <section className="mt-6 grid lg:grid-cols-2 gap-4 items-start">
-        <div className="card p-5 sm:p-6">
-          <h2 className="text-xl font-semibold">Cum să-ți spună PâsPâs?</h2>
-          <p className="text-sm text-ink-soft">Numele apare în salut și pe profil. Se salvează automat.</p>
-          <Field label="Nume afișat" icon="user" value={p.name} maxLength={24} placeholder="de ex. Ana" autoComplete="nickname"
-            onChange={e => setName(e.target.value.slice(0, 24))} />
-        </div>
+      <section className="mt-6 grid lg:grid-cols-[1.25fr_1fr] gap-4 items-start">
+        <CustomizeCard email={user.email ?? ''} />
         {!recovery && <PasswordCard />}
       </section>
       <Footer />
+    </div>
+  )
+}
+
+/** Personalizare: nume, motto, culoarea și iconița avatarului, cu previzualizare live. Totul se salvează automat. */
+function CustomizeCard({ email }: { email: string }) {
+  const p = useProgress()
+  const { color, icon, motto } = p.profile
+  return (
+    <div className="card p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold">Personalizează profilul</h2>
+          <p className="text-sm text-ink-soft">Se salvează automat și se vede pe toate dispozitivele.</p>
+        </div>
+        <Avatar name={p.name} email={email} color={color} icon={icon} size={64} className="transition-[background] duration-300" />
+      </div>
+
+      <Field label="Cum să-ți spună PâsPâs?" icon="heart" value={p.name} maxLength={24} placeholder="de ex. Ana" autoComplete="nickname"
+        onChange={e => setName(e.target.value.slice(0, 24))} />
+      <Field label="Motto" icon="sparkle" value={motto} maxLength={60} placeholder="de ex. Pas cu pas spre sesiune"
+        onChange={e => setProfile({ motto: e.target.value.slice(0, 60) })} hint={`${motto.length}/60 · apare sub nume`} />
+
+      <fieldset className="mt-4">
+        <legend className="text-sm font-bold">Culoarea avatarului</legend>
+        <div className="mt-2 flex flex-wrap gap-2.5" role="radiogroup" aria-label="Culoarea avatarului">
+          {AVATAR_COLORS.map(c => (
+            <button key={c.id} type="button" role="radio" aria-checked={color === c.id} aria-label={c.label} title={c.label}
+              onClick={() => setProfile({ color: c.id })}
+              className={`w-11 h-11 rounded-full grid place-items-center text-white transition-transform duration-300 hover:scale-110 ${color === c.id ? 'ring-3 ring-offset-2 ring-rose scale-105' : ''}`}
+              style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})` }}>
+              {color === c.id && <Glyph name="check" size={18} />}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-4">
+        <legend className="text-sm font-bold">Iconița avatarului</legend>
+        <div className="mt-2 grid grid-cols-4 sm:grid-cols-8 gap-2" role="radiogroup" aria-label="Iconița avatarului">
+          {AVATAR_ICONS.map(i => {
+            const on = icon === i.id
+            return (
+              <button key={i.id} type="button" role="radio" aria-checked={on} aria-label={i.label} title={i.label}
+                onClick={() => setProfile({ icon: i.id })}
+                className={`h-12 rounded-2xl grid place-items-center border-2 transition-[transform,border-color,background] duration-300 hover:-translate-y-0.5 ${on ? 'border-rose text-white' : 'border-blush bg-white text-ink-soft hover:border-pink'}`}
+                style={on ? { background: avatarGradient(color) } : undefined}>
+                {i.id === 'initial'
+                  ? <span className="font-display font-bold text-lg">{initialOf(p.name, email)}</span>
+                  : <Glyph name={i.id as GlyphName} size={22} />}
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
     </div>
   )
 }
@@ -116,8 +168,7 @@ function NewPasswordForm({ submitLabel, autoFocus = false }: { submitLabel: stri
 
   return (
     <form onSubmit={submit} noValidate>
-      <PasswordField label="Parolă nouă" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} hint="Cel puțin 6 caractere." autoFocus={autoFocus} />
-      <PasswordField label="Repetă parola" autoComplete="new-password" value={pw2} onChange={e => setPw2(e.target.value)} />
+      <NewPasswordFields pw={pw} pw2={pw2} onPw={setPw} onPw2={setPw2} labels={['Parolă nouă', 'Repetă parola nouă']} autoFocus={autoFocus} />
       <FormMessage error={error} info={info} />
       <button type="submit" className="btn btn-primary w-full mt-2" disabled={busy} aria-busy={busy}>
         {busy ? 'Se salvează…' : submitLabel}

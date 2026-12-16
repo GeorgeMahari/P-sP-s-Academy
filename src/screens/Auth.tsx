@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Field, FormMessage, PasswordField } from '../components/Field'
+import { Field, FormMessage, NewPasswordFields, PasswordField } from '../components/Field'
 import { Glyph, type GlyphName } from '../components/ui'
 import { resetPassword, signIn, signUp } from '../lib/cloud'
 import { Footer } from './Home'
@@ -22,22 +22,26 @@ export default function Auth() {
   const [mode, setMode] = useState<Mode>('in')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [password2, setPassword2] = useState('')
+  const [nick, setNick] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
   const c = COPY[mode]
 
-  const switchTo = (m: Mode) => { setMode(m); setError(''); setInfo(''); if (m !== 'in') setPassword('') }
+  const switchTo = (m: Mode) => { setMode(m); setError(''); setInfo(''); setPassword2(''); if (m !== 'in') setPassword('') }
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (busy) return
     setError(''); setInfo('')
+    if (mode === 'up' && !nick.trim()) { setError('Spune-ne cum să-ți spunem.'); return }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setError('Scrie o adresă de email validă.'); return }
     if (mode !== 'reset' && !password) { setError('Scrie parola.'); return }
     if (mode === 'up' && password.length < 6) { setError('Parola trebuie să aibă cel puțin 6 caractere.'); return }
+    if (mode === 'up' && password !== password2) { setError('Parolele nu coincid.'); return }
     setBusy(true)
-    const r = mode === 'in' ? await signIn(email, password) : mode === 'up' ? await signUp(email, password) : await resetPassword(email)
+    const r = mode === 'in' ? await signIn(email, password) : mode === 'up' ? await signUp(email, password, nick) : await resetPassword(email)
     setBusy(false)
     if (!r.ok) { setError(r.error); return }
     if (mode === 'reset') { setInfo(`Gata! Verifică emailul ${email.trim()} (și folderul Spam) și apasă pe link.`); return }
@@ -87,13 +91,19 @@ export default function Auth() {
               </div>
             )}
 
-            <Field label="Email" icon="mail" type="email" autoComplete="email" inputMode="email" placeholder="nume@exemplu.com"
-              value={email} onChange={e => setEmail(e.target.value)} autoFocus />
+            {mode === 'up' && (
+              <Field label="Cum să-ți spunem?" icon="heart" autoComplete="nickname" placeholder="de ex. Ana" maxLength={24}
+                value={nick} onChange={e => setNick(e.target.value)} hint="Apare în salut și pe profil. Îl poți schimba oricând." autoFocus />
+            )}
 
-            {mode !== 'reset' && (
-              <PasswordField label="Parolă" autoComplete={mode === 'up' ? 'new-password' : 'current-password'}
-                value={password} onChange={e => setPassword(e.target.value)}
-                hint={mode === 'up' ? 'Cel puțin 6 caractere.' : undefined} />
+            <Field label="Email" icon="mail" type="email" autoComplete="email" inputMode="email" placeholder="nume@exemplu.com"
+              value={email} onChange={e => setEmail(e.target.value)} autoFocus={mode !== 'up'} />
+
+            {mode === 'in' && (
+              <PasswordField label="Parolă" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} />
+            )}
+            {mode === 'up' && (
+              <NewPasswordFields pw={password} pw2={password2} onPw={setPassword} onPw2={setPassword2} />
             )}
 
             {mode === 'in' && (
